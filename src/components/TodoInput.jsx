@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Input, Button, message } from 'antd';
+import { Input, Button, App } from 'antd';
 import { useTodo } from '../context/TodoContext';
 
 const TodoInput = () => {
   const [text, setText] = useState('');
   const { addTask } = useTodo();
+  const { message } = App.useApp();
 
   const handleSubmit = (e) => {
     e.preventDefault();

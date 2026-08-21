@@ -1,11 +1,12 @@
 import React from 'react';
 import { useTodo } from '../context/TodoContext';
 import TodoItem from './TodoItem';
-import { Button, message } from 'antd';
+import { Button, App } from 'antd';
 import { DeleteOutlined } from '@ant-design/icons';
 
 const TodoList = ({ filter }) => {
   const { tasks, clearCompletedTasks } = useTodo();
+  const { message } = App.useApp();
 
   const filteredTasks = tasks.filter((task) => {
     if (filter === 'active') return task.active;

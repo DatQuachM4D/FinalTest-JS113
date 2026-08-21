@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { ConfigProvider } from 'antd'
+import { ConfigProvider, App as AntdApp } from 'antd'
 import { TodoProvider } from './context/TodoContext.jsx'
 import './index.css'
 import App from './App.jsx'
@@ -18,9 +18,11 @@ createRoot(document.getElementById('root')).render(
           },
         }}
       >
-        <TodoProvider>
-          <App />
-        </TodoProvider>
+        <AntdApp>
+          <TodoProvider>
+            <App />
+          </TodoProvider>
+        </AntdApp>
       </ConfigProvider>
     </BrowserRouter>
   </StrictMode>,

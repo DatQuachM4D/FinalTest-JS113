@@ -1,10 +1,11 @@
 import React from 'react';
-import { Checkbox, Button, message } from 'antd';
+import { Checkbox, Button, App } from 'antd';
 import { DeleteOutlined } from '@ant-design/icons';
 import { useTodo } from '../context/TodoContext';
 
 const TodoItem = ({ task, showDelete }) => {
   const { toggleTask, deleteTask } = useTodo();
+  const { message } = App.useApp();
 
   const handleToggle = () => {
     toggleTask(task.id);
